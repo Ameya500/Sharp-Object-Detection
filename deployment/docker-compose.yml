@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  sharp-object-detection:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../models:/app/models          # Mount models so no rebuild needed
+      - ../outputs:/app/outputs        # Persist detection outputs
+      - ../configs:/app/configs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]      # Remove if no GPU

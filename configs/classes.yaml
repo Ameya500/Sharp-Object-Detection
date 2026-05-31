@@ -1,0 +1,14 @@
+# configs/classes.yaml
+# Two classes only — knife and gun
+# Both are dangerous weapons visible in CCTV footage
+
+classes:
+  0: knife
+  1: gun
+
+nc: 2
+
+# BGR colors for OpenCV drawing
+colors:
+  0: [0, 0, 255]    # knife — Red
+  1: [0, 165, 255]  # gun — Orange

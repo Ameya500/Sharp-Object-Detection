@@ -1,0 +1,44 @@
+# training/hyperparameters.yaml
+# Custom hyperparameter overrides for YOLOv8 training
+# These augmentations simulate CCTV conditions during training
+
+# Learning rate schedule
+lr0: 0.01          # Initial learning rate (SGD=0.01, Adam=0.001)
+lrf: 0.01          # Final learning rate factor (lr = lr0 * lrf)
+momentum: 0.937    # SGD momentum / Adam beta1
+weight_decay: 0.0005
+
+# Warmup
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Loss weights (how much each loss component matters)
+box: 7.5           # Box regression loss weight
+cls: 0.5           # Classification loss weight
+dfl: 1.5           # Distribution focal loss weight
+
+# CCTV-specific augmentations
+hsv_h: 0.015       # Hue variation (subtle color shift)
+hsv_s: 0.7         # Saturation variation (simulate faded CCTV color)
+hsv_v: 0.4         # Value/brightness variation ← CRITICAL for low-light simulation
+
+degrees: 10.0      # Random rotation ±10° (CCTV angle variation)
+translate: 0.1     # Random translation ±10%
+scale: 0.5         # Random scale ±50% (close vs far objects)
+shear: 2.0         # Random shear ±2° (perspective simulation)
+perspective: 0.0005  # Perspective warp
+
+flipud: 0.1        # Flip upside down (10% — rare but possible in ceiling cams)
+fliplr: 0.5        # Flip left-right (50% — standard)
+
+mosaic: 1.0        # Mosaic augmentation (combines 4 images) ← VERY IMPORTANT
+                   # Mosaic teaches the model to detect in cluttered scenes
+mixup: 0.15        # Mixup (blend two images) — good for generalization
+copy_paste: 0.1    # Copy-paste augmentation (copies objects between images)
+
+# Image quality degradation (simulates CCTV)
+blur: 0.01
+median_blur: 0.01
+to_gray: 0.01      # Small chance of grayscale (monochrome CCTV cameras)
+erasing: 0.4       # Random rectangle erasing (occlusion simulation)

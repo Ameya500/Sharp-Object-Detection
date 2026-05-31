@@ -1,0 +1,52 @@
+project:
+  name: "SharpObjectDetection"
+  version: "1.0"
+
+paths:
+  project_root: "."
+  datasets: "datasets/splits"
+  models_pretrained: "models/pretrained"
+  models_trained: "models/trained"
+  models_optimized: "models/optimized"
+  outputs: "outputs"
+  logs: "outputs/logs"
+  screenshots: "outputs/screenshots"
+  videos_out: "outputs/videos"
+
+model:
+  architecture: "yolov8s"
+  pretrained_weights: "models/pretrained/yolov8s.pt"
+  trained_weights: "models/trained/best.pt"
+  input_size: 640
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.01
+  optimizer: "AdamW"
+  device: "0"
+  workers: 4
+  patience: 20
+  save_period: 5
+  mixed_precision: true
+
+inference:
+  confidence_threshold: 0.50 
+  iou_threshold: 0.45
+  max_detections: 50
+  frame_skip: 2
+  display_width: 1280
+  display_height: 720
+
+alert:
+  enabled: true
+  min_confidence: 0.82
+  cooldown_seconds: 5
+  save_screenshots: true
+  sound_enabled: false
+  telegram_enabled: false
+  email_enabled: false
+
+classes:
+  names: ["knife", "gun"]
+  nc: 2
